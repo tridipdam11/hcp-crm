@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    
+    /* Light Blue Brand Palette */
+    --color-bg-primary: #eef4fb;
+    --color-bg-secondary: #ffffff;
+    --color-bg-tertiary: #f8fbff;
+    --color-border-subtle: rgba(59, 130, 246, 0.12);
+    --color-border-medium: rgba(59, 130, 246, 0.22);
+    --color-brand-primary: #1d4ed8;
+    --color-brand-secondary: #0ea5e9;
+    --color-accent-emerald: #0f766e;
+    --color-accent-rose: #be123c;
+    --color-accent-blue: #3b82f6;
+    
+    font-family: var(--font-body);
+    background-color: var(--color-bg-primary);
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg-primary);
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.03) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.03) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(59, 130, 246, 0.02) 0px, transparent 50%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  @keyframes pulse-glow {
+    0%, 100% {
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.05), inset 0 0 8px rgba(99, 102, 241, 0.02);
+    }
+    50% {
+      border-color: rgba(139, 92, 246, 0.6);
+      box-shadow: 0 0 25px rgba(139, 92, 246, 0.15), inset 0 0 12px rgba(139, 92, 246, 0.08);
+      background-color: rgba(139, 92, 246, 0.02);
+    }
+  }
+
+  @keyframes border-shimmer {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @keyframes float-subtle {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s infinite ease-in-out;
+  }
+
+  .animate-float {
+    animation: float-subtle 4s infinite ease-in-out;
+  }
+
+  /* Glassmorphism Styles for Light Mode */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 
+      0 10px 15px -3px rgba(0, 0, 0, 0.02),
+      0 4px 6px -4px rgba(0, 0, 0, 0.02),
+      0 1px 3px rgba(0, 0, 0, 0.01);
+  }
+
+  .glass-panel-light {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+  }
+
+  .glass-input {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: #0f172a;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-input:hover {
+    border-color: rgba(0, 0, 0, 0.15);
+  }
+
+  .glass-input:focus {
+    border-color: rgba(99, 102, 241, 0.75);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1), 0 4px 12px rgba(0, 0, 0, 0.03);
+    background: #ffffff;
+  }
+
+  /* Modern Scrollbar styles for Light Mode */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 9999px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.18);
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+/* Chrome, Safari, Edge, Opera number input controls hiding */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-primary);
+}
